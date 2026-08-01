@@ -1,0 +1,33 @@
+# Raw dataset: too large for a normal git push (143MB, over GitHub's 100MB limit).
+# The notebook reads the compressed copy instead (vagrant/data/HBSC2018OAed1.csv.gz),
+# which Spark decompresses natively. The raw CSV stays on disk for load_to_hdfs.sh.
+vagrant/data/HBSC2018OAed1.csv
+
+# Cluster provisioning artifacts: local machine state and large binaries, not
+# needed to run the notebook and never meant for a public repository.
+vagrant/.vagrant/
+vagrant/downloads/
+
+# Superseded chart outputs and run logs.
+vagrant/data/plots_old/
+vagrant/run.log
+vagrant/data/run_notebook.log
+
+# Backup notebook created by run_notebook.sh before each headless execution.
+vagrant/TM_Project_Vito_Parisi.backup.ipynb
+
+# Cluster SSH keypair: never commit private keys to a public repo.
+# bootstrap.sh regenerates the shared keypair automatically if it is absent.
+vagrant/conf/cluster_ssh/id_rsa
+vagrant/conf/cluster_ssh/id_rsa.pub
+
+# Professor's course material: reference only, not part of this submission.
+project_info.html
+Vagrant-20260725/
+Vagrant config files 2025-2026-20260725/
+
+# OS / editor noise.
+.DS_Store
+**/.DS_Store
+__pycache__/
+*.pyc
